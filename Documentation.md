@@ -118,11 +118,11 @@ set search_path = test_local;
 select 'Artifact Coverage' as check_description, 
 cast(total_count as text) as compute_value2
 , cast(covered_count as text) as compute_value1
-, cast((covered_count*100/ case when total_count = 0 then 1 else total_count
+, cast((covered_count * 100/ case when total_count = 0 then 1 else total_count
 end)as text)
 ||'%' as percentage_ratio
 , CASE
-when cast((covered_count*100/
+when cast((covered_count * 100/
 case
 when total_count = 0
 then 1
@@ -130,13 +130,13 @@ else total_count
 end)as integer) <= 30
 THEN 'RED'
 when (
-cast((covered_count*100/
+cast((covered_count * 100/
 case
 when total_count = 0
 then 1
 else total_count
 end)as integer) <= 50
-and cast((covered_count*100/
+and cast((covered_count * 100/
 case
 when total_count = 0
 then 1
@@ -144,7 +144,7 @@ else total_count
 end)as integer) > 30
 )
 THEN 'AMBER'
-when cast((covered_count*100/
+when cast((covered_count * 100/
 case
 when total_count = 0
 then 1
