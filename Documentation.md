@@ -115,12 +115,12 @@ set search_path = test_local;
 
 --percentage Artifact coverage--
 
-select ''Artifact Coverage'' as check_description, 
+select 'Artifact Coverage' as check_description, 
 cast(total_count as text) as compute_value2
 , cast(covered_count as text) as compute_value1
 , cast((covered_count*100/ case when total_count = 0 then 1 else total_count
 end)as text)
-||''%'' as percentage_ratio
+||'%' as percentage_ratio
 , CASE
 when cast((covered_count*100/
 case
@@ -128,7 +128,7 @@ when total_count = 0
 then 1
 else total_count
 end)as integer) <= 30
-THEN ''RED''
+THEN 'RED'
 when (
 cast((covered_count*100/
 case
@@ -143,14 +143,14 @@ then 1
 else total_count
 end)as integer) > 30
 )
-THEN ''AMBER''
+THEN 'AMBER'
 when cast((covered_count*100/
 case
 when total_count = 0
 then 1
 else total_count
 end)as integer) > 50
-THEN ''GREEN''
+THEN 'GREEN'
 end as rag
 
 
@@ -164,19 +164,19 @@ cdt_objects cdt
 where
 cdt.object_id = ctt.object_id
 and ctt.properties <> 1
-and cdt.object_type_str in (''Progress Program''
-, ''Cobol Program''
-, ''C++ Class''
-, ''VB.NET Class''
-, ''ColdFusion Fuse Action''
-, ''VB MDI Form''
-, ''SHELL Program''
-, ''ColdFusion Template''
-, ''C/C++ File''
-, ''C# Class''
-, ''Java Class''
-, ''VB Module''
-, ''Session'')
+and cdt.object_type_str in ('Progress Program'
+, 'Cobol Program'
+, 'C++ Class'
+, 'VB.NET Class'
+, 'ColdFusion Fuse Action'
+, 'VB MDI Form'
+, 'SHELL Program'
+, 'ColdFusion Template'
+, 'C/C++ File'
+, 'C# Class'
+, 'Java Class'
+, 'VB Module'
+, 'Session')
 )
 total
 , (
@@ -387,21 +387,21 @@ dss_transactiondetails
 )
 )
 )
-and cdt.object_type_str in (''Progress Program''
-,''Cobol Program''
-,''C++ Class''
-,''VB.NET Class''
-,''ColdFusion Fuse Action''
-,''VB MDI Form''
-,''SHELL Program''
-,''ColdFusion Template''
-,''C/C++ File''
-,''C# Class''
-,''Java Class''
-,''VB Module''
-,''Session'')
+and cdt.object_type_str in ('Progress Program'
+,'Cobol Program'
+,'C++ Class'
+,'VB.NET Class'
+,'ColdFusion Fuse Action'
+,'VB MDI Form'
+,'SHELL Program'
+,'ColdFusion Template'
+,'C/C++ File'
+,'C# Class'
+,'Java Class'
+,'VB Module'
+,'Session')
 )
-covered';
+covered;
 
 DLM Reviewed(local):
 set search_path = test_local;
