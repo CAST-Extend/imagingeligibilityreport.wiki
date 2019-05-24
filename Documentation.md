@@ -1,6 +1,57 @@
 Welcome to the Imaging Eligibility Report wiki!
+Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.
+The extension is published under GNU LGPL v3 open source license
+
+# Table of content
+- [Introduction](#introduction)
+- [CAST AIP versions compatibility](#AIPcompatibility)
+- [Supported DBMS servers](#SupportedDBMS)
+- [Configuration instructions](#Configuration)
+- [Operation instructions](#Operation)  
+   - [Analysis processing](#Analysis)
+   - [Checks to be performed upon analysis](#Checks)
+- [What results can you expect?](#expect)
+- [How to use Bat File](#Bat)  
+- [Known issues](#KnownIssues)
+- [Limitations and potential enhancements](#Limitations)
+- [Release Notes](#RN)
+- [Version](#VR)
+
+## **Introduction**
 
 This report aims to provide insight on the results of the scan and based on them decide whether it is eligible for imaging or no.
+
+<a name="AIPcompatibility"></a>
+## CAST AIP compatibility
+
+This extension is tested on 8.3.x
+
+<a name="SupportedDBMS"></a>
+## Supported DBMS servers
+This extension is compatible with the following DBMS servers (hosting the Analysis Service):
+
+| CAST AIP release       | CSS | Oracle | Microsoft |
+| -----------------------|:----:|:------:|:--------: |
+| All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |   
+
+<a name="Configuration"></a>
+## Configuration instructions
+Extension should be downloaded and installed as per standard documentation mentioned here :
+https://doc.castsoftware.com/display/EXTEND/Extending+CAST+AIP
+
+
+<a name="Analysis"></a>
+### Analysis processing
+The extension will work after snapshot level (after all analyzers)
+
+
+<a name="Checks"></a>
+###  Checks to be performed upon analysis
+The output will be shown in "Execute" tab of CMS in "Reports and Logs" section with  a link to open the report directly along with the path information.
+
+<a name="expect"></a>
+## What results can you expect?
+This extension contains a set of queries which will be run against the Schema of an application and the output will be delivered in the form of Excel Workbook. Result of each schema will be delegated to each sheet.
 
 We are deciding the eligibility on the below 3 checks:
 
@@ -410,4 +461,27 @@ select ''DLM Reviewed'' as check_description, cast((select count(*) from acc whe
 
 cast( (((select count(*) from acc where prop = 1) * 100 + .000000000001)/ ((select count(*) from acc where prop in (1,65537)) + .000000000001)) as text) as percentage_ratio, 
 case when (select count(*) from acc where prop = 1) > 0 then ''RED'' else ''GREEN'' end as rag
+
+
+<a name="Bat"></a>
+## How to use Bat File
+If we forgot to use the extension during analysis/snapshot time, in that situation we can use the bat tool to get the same output.
+Points to check before using bat tool.
+1. Bat tool will be available in the same extension which has been downloaded from the CASTEXTEND/Extension Downloader with the name of "com.castsoftware.uc.imagingeligibilitytool".
+2. In this folder "onboarding.bat" file available. 
+3. Right click and open in notepad++.
+4. Provide the required details and then execute it.
+
+<a name="KnownIssues"></a>
+## Known issues
+* none reported. Please report the issues to tooling team
+
+<a name="Limitations"></a>
+## Limitations and potential enhancements
+add any if known enhancement
+
+<a name="VR"></a>
+## Versions
+Version 1.0.1 Added Bat tool file 
+
 
