@@ -483,5 +483,6 @@ add any if known enhancement
 <a name="VR"></a>
 ## Versions
 Version 1.0.1 Added Bat tool file 
+Version 1.0.2 Added non fp support and large scc group check 
 
 
