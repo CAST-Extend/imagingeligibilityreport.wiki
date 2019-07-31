@@ -58,6 +58,7 @@ We are deciding the eligibility on the below 3 checks:
 1. Artifact Coverage
 2. Empty Transaction Ratio
 3. DLMs not reviewed
+4. LargeSCC
 
 **Artifact Coverage**
 The below actions are covered in the coverage (The query is completely re-written in OST 3.3) 
@@ -462,6 +463,11 @@ select ''DLM Reviewed'' as check_description, cast((select count(*) from acc whe
 cast( (((select count(*) from acc where prop = 1) * 100 + .000000000001)/ ((select count(*) from acc where prop in (1,65537)) + .000000000001)) as text) as percentage_ratio, 
 case when (select count(*) from acc where prop = 1) > 0 then ''RED'' else ''GREEN'' end as rag
 
+**LargeSCC**
+This check will search for objects which are part of "largescc group" if object found then check will "Fail" otherwise status will be "Pass".
+SELECT count(*) FROM fp_largescc
+
+Additionally, Checks are done based on "FP" license applied or not.  
 
 <a name="Bat"></a>
 ## How to use Bat File
